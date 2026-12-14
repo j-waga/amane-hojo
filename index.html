@@ -136,9 +136,9 @@ button{font:inherit;cursor:pointer}
 <script>
 {
 const D=[
- {a:"町田市",n:["bouhan"],t:"町田市住まいの防犯対策補助金",who:"市内に住む世帯（賃貸も可）・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額の2分の1",cap:"上限1万円",dl:"2026-12-25",dlt:"2026年12月25日まで",left:"先着5,000件。11月30日時点で2,009件の申請",low:false,u:"https://www.city.machida.tokyo.jp/kurashi/bouhan/bouhan/sumai-bohan-hojo.html",c:"12月14日"},
+ {a:"町田市",n:["bouhan"],t:"町田市住まいの防犯対策補助金",who:"市内に住む世帯（賃貸も可）・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額の2分の1",cap:"上限1万円",dl:"2026-12-25",dlt:"2026年12月25日まで",left:"先着5,000件。11月30日時点で2,009件の申請",low:false,u:"https://www.city.machida.tokyo.jp/kurashi/bouhan/bouhan/sumai-bohan-hojo.html",c:"12月14日",g:"machida_bouhan"},
  {a:"杉並区",n:["bouhan"],t:"杉並区 防犯機器等購入補助",who:"区民・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額（取り付け費を含む）の3分の2",cap:"上限2万円",dl:"2026-12-28",dlt:"2026年12月28日まで",left:"残り約170件（11月末時点）",low:true,u:"https://www.city.suginami.tokyo.jp/s014/25088.html",c:"12月14日",g:"suginami_bouhan"},
- {a:"大田区",n:["bouhan"],t:"大田区 防犯機器等購入補助",who:"区内の世帯・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額と取り付け費の4分の3",cap:"上限3万円",dl:"2026-12-28",dlt:"2026年12月28日まで（郵送は消印、Webは12月29日まで）",left:"",low:false,u:"https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.html",c:"12月14日"},
+ {a:"大田区",n:["bouhan"],t:"大田区 防犯機器等購入補助",who:"区内の世帯・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額と取り付け費の4分の3",cap:"上限3万円",dl:"2026-12-28",dlt:"2026年12月28日まで（郵送は28日の消印まで。Webは29日から開けなくなります）",left:"",low:false,u:"https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.html",c:"12月14日",g:"ota_bouhan"},
  {a:"品川区",n:["bouhan"],t:"品川区住まいの防犯対策補助金",who:"区内に住み、自宅に取り付けた世帯主など。賃貸は持ち主の同意が必要",amt:"買った額と取り付け費の4分の3",cap:"上限3万円",dl:"2027-02-26",dlt:"2027年2月26日まで（郵送は必着）",left:"",low:false,u:"https://www.city.shinagawa.tokyo.jp/bosai/bohan/1009496/1003455.html",c:"12月14日"},
  {a:"文京区",n:["bouhan"],t:"文京区 防犯機器等購入補助事業",who:"個人の住宅。2025年度に受けた世帯は対象外",amt:"4分の3",cap:"上限3万円",dl:"2027-03-05",dlt:"2027年3月5日まで",left:"",low:false,u:"https://www.city.bunkyo.lg.jp/b009/p000221.html",c:"12月14日"},
  {a:"港区",n:["jishin"],t:"港区 感震ブレーカー設置費用補助",who:"区内に住み、感震ブレーカーをまだ付けていない世帯・1世帯1回",amt:"機器代と工事費",cap:"上限額は区のページの図でご確認ください",dl:"2027-02-26",dlt:"支払った日から90日以内、かつ2027年2月26日必着",left:"",low:false,u:"https://www.city.minato.tokyo.jp/chiikibousai/kannshinn.html",c:"12月14日"},
@@ -171,8 +171,56 @@ const GUIDES={
   tips:["申請書は、書いた欄を直せません。まちがえたら新しい用紙に書き直します。","住所は、本人確認書類と同じ書き方にします。","いくつか買ったときの「代金を支払った日」は、最後に払った日です。","「交付決定額」の欄は区が書くので、空けておきます。","口座は申請する本人の名義にします。","申請書の名前の横と「捨印」の欄に、同じ印鑑を押します。"],
   forms:[["申請書の記入例","https://www.city.suginami.tokyo.jp/documents/25088/shinseisho_kinyuurei.pdf"],["申請書（PDF）","https://www.city.suginami.tokyo.jp/documents/25088/shinseisho.pdf"],["誓約書の記入例","https://www.city.suginami.tokyo.jp/documents/25088/seiyakusho_kinyuurei.pdf"],["同意書の記入例（賃貸の方）","https://www.city.suginami.tokyo.jp/documents/25088/douisho_kinyuurei.pdf"]],
   pay:"区が確かめたあと「交付決定通知書」が届き、指定の口座に振り込まれます。申請からおおむね2〜3か月です。書類に不備がなければ、区からの連絡はありません。",
-  tel:["杉並区 危機管理対策課 地域安全担当","03-5307-0848"],
+  tel:[["杉並区 危機管理対策課 地域安全担当","03-5307-0848",""]],who:"区",
   src:"杉並区の公式ページと申請書の記入例（12月14日に確認）"
+ },
+ machida_bouhan:{
+  rate:1/2,cap:10000,who:"市",
+  check:[
+   ["2026年4月1日から12月25日の間に買いましたか？","いいえ","この期間に買った物だけが対象です。"],
+   ["2025年度にこの補助を受けましたか？（都内のほかの区や市の同じような補助も含みます）","はい","受けた世帯と、その人がいる世帯は対象外です。"],
+   ["お住まいは賃貸、またはマンションなどの共同住宅ですか？","はい","持ち主などから、取り付けの同意をもらっておく必要があります。"],
+   ["フリマアプリ・オークション・個人どうしで買った物、もらった物、リースの物ですか？","はい","これらは対象外です。"],
+   ["取り付けは自分でしましたか？","はい","取り付けの費用が対象になるのは、専門の業者が取り付けた場合だけです（機器の代金は対象です）。"],
+   ["ガラスの飛び散りを防ぐフィルムですか？","はい","この補助では対象外です（市の別の防災の補助の対象です）。"],
+   ["SDカード・電池・取り付け金具など、別売りの物の代金も入っていますか？","はい","別売りの関連用品は、原則として対象外です。"]
+  ],
+  bring:["交付申請書（市の様式）","領収書の原本（切り取らずにそのまま付けます）","申請する人の名義の口座が分かる物の写し（金融機関名・支店名・口座番号・名義が分かるもの）"],
+  bringNote:"町田市は、領収書は写しではなく「原本」です。ほかの区とちがうので気をつけてください。LINEで申請する場合は、書類を写真に撮って付けます。",
+  ways:[
+   ["LINE（スマホのみ）","町田市公式LINEを友だち追加し、案内どおりに入力して書類の写真を付けます。最後に「申請番号」が出なければ、申請は終わっていません。",""],
+   ["郵送","〒194-8520 町田市森野2-2-22 町田市役所 市民生活安全課 あて。12月25日の消印まで有効。",""],
+   ["窓口","町田市役所 市庁舎3階 市民生活安全課（市役所の受付時間は8時30分〜17時）。市民センター・連絡所では受け付けていません。",""]
+  ],
+  tips:["領収書には、買った人の名前（申請する人）、買った日（注文日）、店の名前、商品名（品番）、機器ごとの金額（取り付け費を含む）が全部いります。","補助は買った金額の2分の1で、1,000円未満は切り捨て、上限は1万円です。","カメラの付いた機器は、取り付ける場所や映す範囲に条件があります。くわしくは市のページで確かめてください。","市のページには、申請書の記入例は載っていません。分からないところは電話で聞けます。"],
+  forms:[["交付申請書（PDF）","https://www.city.machida.tokyo.jp/kurashi/bouhan/bouhan/sumai-bohan-hojo.files/hojyokinnshinnseisyo.pdf"],["よくある質問と回答（PDF）","https://www.city.machida.tokyo.jp/kurashi/bouhan/bouhan/sumai-bohan-hojo.files/bohan-hojo-faq_20260422.pdf"]],
+  pay:"申請した月から、おおむね3か月後に振り込まれる見込みです（書類に不備がない場合）。不備があるとLINEか電話で連絡があり、3か月以上かかることがあります。結果は郵便で届きます。",
+  tel:[["町田市 市民生活安全課","042-724-4003",""]],
+  src:"町田市の公式ページ（12月14日に確認）"
+ },
+ ota_bouhan:{
+  rate:3/4,cap:30000,who:"区",
+  check:[
+   ["2026年4月1日以降に買って、取り付けましたか？","いいえ","4月1日より前に買った・取り付けが終わった物は対象外です。"],
+   ["2025年度にこの補助を受けましたか？（ほかの区や市の同じような補助も含みます）","はい","受けた世帯は対象外です。申請は1世帯1回です。"],
+   ["スマートロックですか？","はい","原則として対象外です（決まった条件を満たすと「サムターンカバー」として対象になる場合があります。区の補助センターに確かめてください）。"],
+   ["明るさで点くセンサーライト、鳴るだけの警報機、家の中を映すカメラのどれかですか？","はい","これらは対象外です。"],
+   ["業者に付けてもらった場合：領収書に「機器の名前」と「取り付け工事費」の両方が書いてありますか？","いいえ","「設置工事費」だけの書き方は不備になります。内訳書を一緒に付けます。"],
+   ["Amazonで買いましたか？","はい","「領収書」「注文概要」「注文の詳細」のどれか1つと、「適格請求書」「支払明細書」のどれか1つ、合わせて2つが必要です。"],
+   ["共用の玄関・駐輪場や、お店・事務所の部分に付けましたか？","はい","共用部分と、お店・事務所の部分は対象外です。"]
+  ],
+  bring:["交付申請書兼請求書（第1号様式・原本）","誓約書（第2号様式・原本）","領収書などの写し","防犯機器の内容が分かるカタログやパンフレットの写し","取り付けた様子が分かる写真","申請する人の名義の通帳やキャッシュカードの写し","Webで申請する場合だけ：身分証明書の写し（マイナンバーカード・運転免許証など）","世帯主に準ずる方が郵送する場合だけ：申出書（第3号様式・原本）"],
+  bringNote:"大田区は「カタログの写し」も要ります。ほかの区とちがうので気をつけてください。",
+  ways:[
+   ["Web","区の申請フォームから送ります。12月29日からは開けなくなるので、28日までに送ってください。","https://logoform.jp/f/NjCOv"],
+   ["郵送","〒330-9799 さいたま新都心郵便局 私書箱150号 大田区住まいの防犯対策補助センター あて（大田区役所ではありません）。12月28日の消印まで有効。書類は原則返ってきません。",""],
+   ["窓口","窓口での申請は書かれていません。区役所（本庁舎5階12番窓口）と各特別出張所では、申請書をもらえるだけです。",""]
+  ],
+  tips:["領収書には、申請する人の名前、製品名（型番）、工事の内容、買った日か工事の日、金額、領収した日、発行した店の情報がいります。","宛名・請求先・届け先は申請する人と同じにします。請求書と納品書は使えません。","補助は機器と工事費の合計の4分の3で、1,000円未満は切り捨て、上限は3万円です。","振込先は、東京都・特別区の指定金融機関の普通か当座の口座で、申請する人の名義にします。"],
+  forms:[["申請書の記載例（PDF）","https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.files/kisairei0914.pdf"],["交付申請書兼請求書（PDF）","https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.files/sinseisyo.pdf"],["誓約書（PDF）","https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.files/seiyakusyo.pdf"],["よくある質問（PDF）","https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.files/FAQR81211.pdf"]],
+  pay:"指定の口座に振り込まれます。振り込みの時期は、区のページに書かれていません。審査の進み具合には答えていないそうです。",
+  tel:[["大田区住まいの防犯対策補助センター（月〜金 9時〜18時・祝日を除く）","050-8894-7027",""],["大田区 防災危機管理課（生活安全担当）","03-5744-1634",""]],
+  src:"大田区の公式ページ（12月14日に確認）"
  }
 };
 const AREAS=["町田市","杉並区","大田区","品川区","文京区","港区","目黒区"];
@@ -240,9 +288,9 @@ function guide(k){
  <h4>2. 補助額の目安を計算</h4><p class="gs">領収書の金額（ポイント・割引・配送料などを除く）を入れてください。</p><div class="calc"><input type="number" inputmode="numeric" min="0" placeholder="例：24000" aria-label="補助の対象になる金額"><span>円</span></div><p class="cres" aria-live="polite"></p>
  <h4>3. 準備する物</h4><ul class="bring">${g.bring.map(b=>`<li><label><input type="checkbox"> ${esc(b)}</label></li>`).join("")}</ul><p class="gs">${esc(g.bringNote)}</p>
  <h4>4. 書き方で気をつけること</h4><ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p>${g.forms.map(f=>`<a class="link" href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} →</a>`).join("<br>")}</p>
- <h4>5. 出し方（どれか1つ）</h4>${g.ways.map(w=>`<p><b>${esc(w[0])}</b>：${esc(w[1])}${w[2]?`<br><a class="link" href="${esc(w[2])}" target="_blank" rel="noopener">区の申請フォームを開く →</a>`:""}</p>`).join("")}
+ <h4>5. 出し方（どれか1つ）</h4>${g.ways.map(w=>`<p><b>${esc(w[0])}</b>：${esc(w[1])}${w[2]?`<br><a class="link" href="${esc(w[2])}" target="_blank" rel="noopener">申請フォームを開く →</a>`:""}</p>`).join("")}
  <h4>6. お金を受け取るまで</h4><p>${esc(g.pay)}</p>
- <div class="tel"><b>わからないときは電話で聞けます（無料で教えてくれます）</b><br>${esc(g.tel[0])}<br><a href="tel:${g.tel[1].replace(/-/g,"")}" class="tnum">${esc(g.tel[1])}</a></div>
+ <div class="tel"><b>わからないときは電話で聞けます（無料で教えてくれます）</b>${g.tel.map(t=>`<br>${esc(t[0])}<br><a href="tel:${t[1].replace(/-/g,"")}" class="tnum">${esc(t[1])}</a>`).join("")}</div>
  <p class="gs">出典：${esc(g.src)}。申請書は、ご自身で書いて出していただく形です。代わりに書くことはしていません。</p>`;
 }
 $("list").addEventListener("click",e=>{
@@ -256,7 +304,7 @@ $("list").addEventListener("input",e=>{
  const g=GUIDES[i.closest(".guide").dataset.k];const out=i.closest(".guide").querySelector(".cres");
  const v=Number(i.value);if(!v||v<0){out.textContent="";return}
  const a=Math.min(Math.floor(v*g.rate/1000)*1000,g.cap);
- out.textContent="補助額の目安："+a.toLocaleString("ja-JP")+"円（1,000円未満は切り捨て、上限"+g.cap.toLocaleString("ja-JP")+"円）。最後は区が決めます。";
+ out.textContent="補助額の目安："+a.toLocaleString("ja-JP")+"円（1,000円未満は切り捨て、上限"+g.cap.toLocaleString("ja-JP")+"円）。最後は"+g.who+"が決めます。";
 });
 }
 </script>
