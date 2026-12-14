@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天音の補助金案内（試作）</title>
+<meta name="claude:search" content="AIキャラクターの天音が、東京都の区や市の補助金・助成金を案内する試作ページ。住んでいる区市と困りごとを選ぶと、公式ページで確認した制度の補助の割合・上限・締切・残り件数が大きな文字のカードで出る。高齢の方にも読みやすい、吹き出しと大きなボタンの案内画面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101a26);--ink:light-dark(#1b2430,#eef2f7);--sub:light-dark(#4a5563,#b6c0cc);--main:light-dark(#1d4e89,#7fb2ee);--band:light-dark(#e9f1fb,#172a40);--line:light-dark(#c9d6e6,#2c4260);--hot:light-dark(#c2410c,#ff9a5c);--hotbg:light-dark(#fff1e8,#3a2213);--end:light-dark(#6b7280,#9aa3ad);--card:light-dark(#ffffff,#13202f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+a{color:var(--main)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--main);color:#fff;padding:14px 18px;font-weight:700;font-size:17px}
+.top b{font-size:15px;background:#fff;color:var(--main);border-radius:6px;padding:2px 8px;margin-inline-start:8px;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hero{background:var(--band);padding:26px 0 30px}
+.talk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.talk img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 2px 8px #0002}
+.name{font-size:16px;color:var(--sub);margin-bottom:6px;font-weight:700}
+.bubble{position:relative;background:var(--card);border:2px solid var(--main);border-radius:18px;padding:16px 18px;font-size:22px;font-weight:700}
+.bubble::before{content:"";position:absolute;left:-12px;top:30px;border:10px solid transparent;border-right-color:var(--main);border-left:0}
+.voice{margin-top:8px;font-size:15px;color:var(--sub)}
+@media(max-width:480px){.talk{grid-template-columns:84px minmax(0,1fr)}.talk img{width:84px;height:84px}.bubble{font-size:20px}}
+</style>
+<div class="top">天音の補助金案内<b>試作版</b></div>
+<section class="hero">
+ <div class="wrap">
+  <div class="talk">
+   <img src="amane.jpg" alt="天音（AIのキャラクター）">
+   <div>
+    <div class="name">天音（あまね）</div>
+    <div class="bubble" id="say" aria-live="polite">お住まいの地域の補助金・助成金をご案内しますね！</div>
+    <div class="voice">※試作のため、天音の声はあとで入ります。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.step{padding-block:26px 8px}
+.step h2{font-size:26px;color:var(--main);margin-bottom:14px}
+.step h2 span{display:inline-block;background:var(--main);color:#fff;border-radius:50%;width:40px;height:40px;text-align:center;line-height:40px;font-size:22px;margin-inline-end:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick{min-height:64px;border:2px solid var(--main);background:var(--card);color:var(--ink);border-radius:14px;font-size:22px;font-weight:700;padding:10px 12px}
+.pick[aria-pressed=true]{background:var(--main);color:#fff}
+.pick small{display:block;font-size:15px;font-weight:500}
+.wide{grid-column:1/-1}
+.find{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.find input{flex:1 1 220px;font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:56px}
+.find button{min-height:56px;padding:0 22px;border:0;border-radius:12px;background:var(--hot);color:#fff;font-size:20px;font-weight:700}
+.hint{font-size:16px;color:var(--sub);margin-top:6px}
+</style>
+<section class="step wrap" id="s1">
+ <h2><span>1</span>お住まいの区・市</h2>
+ <div class="grid" id="areas"></div>
+ <p class="hint">今は東京都の一部の区・市だけです。順に増やしていきます。</p>
+</section>
+
+<section class="step wrap" id="s2" hidden>
+ <h2><span>2</span>どんなことでお困りですか？</h2>
+ <div class="grid" id="needs"></div>
+ <form class="find" id="kw">
+  <input id="q" type="text" placeholder="言葉でさがす（例：補聴器、防犯カメラ）" aria-label="言葉でさがす">
+  <button type="submit">さがす</button>
+ </form>
+</section>
+
+<style>
+.res{padding-block:26px 10px}
+.res h2{font-size:26px;color:var(--main);margin-bottom:6px}
+.res .meta{color:var(--sub);font-size:16px;margin:0 0 14px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px;background:var(--card)}
+.card.soon{border-color:var(--hot);background:var(--hotbg)}
+.card.over{opacity:.75}
+.card h3{font-size:23px;margin-bottom:4px}
+.where{font-size:17px;color:var(--sub);font-weight:700;margin-bottom:8px}
+.tag{display:inline-block;font-size:16px;font-weight:700;border-radius:8px;padding:2px 10px;margin:0 6px 8px 0;background:var(--hot);color:#fff}
+.tag.end{background:var(--end)}
+.card dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;margin:8px 0}
+.card dt{color:var(--sub);font-weight:700}
+.card dd{margin:0}
+.big{font-size:22px;font-weight:900;color:var(--main)}
+.link{display:inline-block;margin-top:6px;font-weight:700;font-size:19px;padding:10px 0;min-height:44px}
+.chk{font-size:15px;color:var(--sub)}
+.again{display:block;width:100%;min-height:60px;margin:6px 0 10px;border:2px solid var(--main);background:var(--card);color:var(--main);border-radius:14px;font-size:21px;font-weight:700}
+@media(max-width:480px){.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:4px}}
+</style>
+<section class="res wrap" id="s3" hidden>
+ <h2 id="rh">見つかった制度</h2>
+ <p class="meta" id="rm"></p>
+ <div id="list"></div>
+ <button class="again" id="back" type="button">はじめから選びなおす</button>
+</section>
+
+<style>
+.foot{background:var(--band);margin-top:24px;padding:22px 0 34px;font-size:16px;color:var(--sub)}
+.foot p{margin:0 0 8px}
+</style>
+<footer class="foot">
+ <div class="wrap">
+  <p>天音はAIのキャラクターです。</p>
+  <p>この情報は2026年12月14日（一部は12月9日・12月13日）に各区市と東京都の公式ページで確認しました。カードごとに確認日を書いています。予算がなくなると締切より前に終わることがあります。</p>
+  <p>申請の代行はしていません。申請の前に、必ず公式ページをご確認ください。</p>
+ </div>
+</footer>
+
+<script>
+{
+const D=[
+ {a:"町田市",n:["bouhan"],t:"町田市住まいの防犯対策補助金",who:"市内に住む世帯（賃貸も可）・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額の2分の1",cap:"上限1万円",dl:"2026-12-25",dlt:"2026年12月25日まで",left:"先着5,000件。11月30日時点で2,009件の申請",low:false,u:"https://www.city.machida.tokyo.jp/kurashi/bouhan/bouhan/sumai-bohan-hojo.html",c:"12月14日"},
+ {a:"杉並区",n:["bouhan"],t:"杉並区 防犯機器等購入補助",who:"区民・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額（取り付け費を含む）の3分の2",cap:"上限2万円",dl:"2026-12-28",dlt:"2026年12月28日まで",left:"残り約170件（11月末時点）",low:true,u:"https://www.city.suginami.tokyo.jp/s014/25088.html",c:"12月14日"},
+ {a:"大田区",n:["bouhan"],t:"大田区 防犯機器等購入補助",who:"区内の世帯・1世帯1回。2025年度に同じ補助を受けた世帯は対象外",amt:"買った額と取り付け費の4分の3",cap:"上限3万円",dl:"2026-12-28",dlt:"2026年12月28日まで（郵送は消印、Webは12月29日まで）",left:"",low:false,u:"https://www.city.ota.tokyo.jp/seikatsu/chiiki/bousai/bouhan/bouhankikitouhojo.html",c:"12月14日"},
+ {a:"品川区",n:["bouhan"],t:"品川区住まいの防犯対策補助金",who:"区内に住み、自宅に取り付けた世帯主など。賃貸は持ち主の同意が必要",amt:"買った額と取り付け費の4分の3",cap:"上限3万円",dl:"2027-02-26",dlt:"2027年2月26日まで（郵送は必着）",left:"",low:false,u:"https://www.city.shinagawa.tokyo.jp/bosai/bohan/1009496/1003455.html",c:"12月14日"},
+ {a:"文京区",n:["bouhan"],t:"文京区 防犯機器等購入補助事業",who:"個人の住宅。2025年度に受けた世帯は対象外",amt:"4分の3",cap:"上限3万円",dl:"2027-03-05",dlt:"2027年3月5日まで",left:"",low:false,u:"https://www.city.bunkyo.lg.jp/b009/p000221.html",c:"12月14日"},
+ {a:"港区",n:["jishin"],t:"港区 感震ブレーカー設置費用補助",who:"区内に住み、感震ブレーカーをまだ付けていない世帯・1世帯1回",amt:"機器代と工事費",cap:"上限額は区のページの図でご確認ください",dl:"2027-02-26",dlt:"支払った日から90日以内、かつ2027年2月26日必着",left:"",low:false,u:"https://www.city.minato.tokyo.jp/chiikibousai/kannshinn.html",c:"12月14日"},
+ {a:"港区",n:["mimi","senior"],t:"港区 高齢者補聴器購入費助成",who:"60歳以上などで、区が指定する病院の医師が補聴器を必要と認めた人",amt:"住民税非課税の人：購入額／課税の人：購入額の2分の1",cap:"上限144,900円（課税の人は72,450円）",dl:"",dlt:"いつでも（医師の確認から6か月以内。買う前に申請）",left:"",low:false,u:"https://www.city.minato.tokyo.jp/zaitakushien/koureisya/hoctyouki/hotyoukijyosei.html",c:"12月14日"},
+ {a:"杉並区",n:["mimi","senior"],t:"杉並区 高齢者補聴器購入費助成",who:"65歳以上で、補聴器相談医が必要と認めた人",amt:"購入費",cap:"上限72,450円（住民税課税世帯は36,230円）",dl:"",dlt:"いつでも（医師の意見書から6か月以内。買う前に申請）",left:"",low:false,u:"https://www.city.suginami.tokyo.jp/guide/koureisha/enjo/1087106.html",c:"12月9日"},
+ {a:"大田区",n:["mimi","senior"],t:"大田区 高齢者補聴器購入費助成",who:"65歳以上で、耳鼻科の医師が必要と認めた人（5年に1回）",amt:"購入費",cap:"上限5万円（2026年4月から引き上げ）",dl:"",dlt:"いつでも（買う前に相談・申請）",left:"",low:false,u:"https://www.city.ota.tokyo.jp/seikatsu/fukushi/kourei/kyufu/hocyouki.html",c:"12月14日"},
+ {a:"港区",n:["atsusa","senior"],t:"港区 高齢者エアコン購入設置費助成",who:"65歳以上だけの世帯などで、全員が住民税非課税。エアコンが無いか、こわれて使えない",amt:"購入・取り付け・古いエアコンの処分の費用",cap:"上限111,000円（1世帯1回）",dl:"",dlt:"お住まいの地区の高齢者相談センターにお問い合わせください",left:"",low:false,u:"https://www.city.minato.tokyo.jp/zaitakushien/eakonn.html",c:"12月14日"},
+ {a:"目黒区",n:["atsusa","senior"],t:"目黒区 非課税等高齢者世帯のエアコン購入費助成",who:"65歳以上だけの非課税世帯など",amt:"",cap:"",dl:"",dlt:"今年度は終わりました（請求の期限は11月30日でした）",left:"",low:false,end:true,u:"https://www.city.meguro.tokyo.jp/fukushisougou/kenkoufukushi/seikatsushien/airconditioner.html",c:"12月14日"},
+ {a:"杉並区",n:["gomi"],t:"杉並区 家庭用生ごみ処理機の購入費補助",who:"区民",amt:"本体の2分の1",cap:"上限2万円",dl:"",dlt:"今年度は予算に達して終わりました",left:"",low:false,end:true,u:"https://www.city.suginami.tokyo.jp/guide/gomi/seisou/1004909.html",c:"12月14日"},
+ {a:"東京都",n:["kaden","atsusa","senior"],t:"東京ゼロエミポイント（東京都）",who:"都内に住む人。登録店で省エネ家電に買い替え、自宅に取り付けた場合",amt:"お店でその場で値引き（申請はお店がします）",cap:"最大8万円分。65歳以上の人が★3.0以上のエアコンを買うと一律8万円分",dl:"2027-03-31",dlt:"2027年3月31日まで（予算がなくなれば終了）",left:"",low:false,u:"https://www.tz-points.jp/",c:"12月13日"}
+];
+const AREAS=["町田市","杉並区","大田区","品川区","文京区","港区","目黒区"];
+const NEEDS=[
+ ["bouhan","空き巣・防犯","防犯カメラ・鍵など"],
+ ["jishin","地震への備え","感震ブレーカー"],
+ ["mimi","耳がきこえにくい","補聴器"],
+ ["atsusa","エアコンが無い・こわれた","暑さ対策"],
+ ["kaden","家電の買い替え","エアコン・冷蔵庫など"],
+ ["gomi","生ごみ","生ごみ処理機"],
+ ["senior","65歳以上の方の制度","高齢の方向け"],
+ ["all","ぜんぶ見る",""]
+];
+const WORDS={bouhan:["防犯","カメラ","鍵","かぎ","カギ","インターホン","空き巣","泥棒","センサーライト","補助錠","窓"],jishin:["地震","感震","ブレーカー","火事"],mimi:["補聴器","耳","聞こえ","きこえ","難聴"],atsusa:["エアコン","クーラー","暑","熱中症"],kaden:["冷蔵庫","給湯器","LED","照明","家電","省エネ","買い替え"],gomi:["生ごみ","ごみ","ゴミ","処理機"]};
+const LINES={
+ area:"お住まいの区や市を選んでくださいね。",
+ need:"どんなことでお困りですか？近いものを選んでください。",
+ found:"見つかった制度はこちらです。申請の前に、公式ページで必ずご確認くださいね。",
+ soon:"こちらはもうすぐ締め切りです。お早めにどうぞ。",
+ low:"残りの件数が少なくなっています。",
+ none:"今は見つかりませんでした。またお知らせしますね。"
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let area="",need="";
+const say=t=>{$("say").textContent=t};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const daysLeft=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return Math.round((new Date(y,m-1,d)-today())/864e5)};
+
+$("areas").innerHTML=AREAS.map(a=>`<button type="button" class="pick" data-a="${a}" aria-pressed="false">${a}</button>`).join("")+`<button type="button" class="pick wide" data-a="その他" aria-pressed="false">そのほかの区・市（東京都）<small>東京都全体の制度だけ出ます</small></button>`;
+$("needs").innerHTML=NEEDS.map(([k,l,s])=>`<button type="button" class="pick${k==="all"?" wide":""}" data-n="${k}" aria-pressed="false">${l}${s?`<small>${s}</small>`:""}</button>`).join("");
+
+function press(box,attr,val){for(const b of box.querySelectorAll(".pick"))b.setAttribute("aria-pressed",b.dataset[attr]===val)}
+
+$("areas").addEventListener("click",e=>{const b=e.target.closest(".pick");if(!b)return;area=b.dataset.a;press($("areas"),"a",area);$("s2").hidden=false;$("s3").hidden=true;say(LINES.need);$("s2").scrollIntoView({behavior:"smooth"})});
+$("needs").addEventListener("click",e=>{const b=e.target.closest(".pick");if(!b)return;need=b.dataset.n;press($("needs"),"n",need);show(x=>need==="all"||x.n.includes(need),NEEDS.find(v=>v[0]===need)[1])});
+$("kw").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;press($("needs"),"n","");const hit=Object.keys(WORDS).filter(k=>WORDS[k].some(w=>q.includes(w)||w.includes(q)));show(x=>hit.some(k=>x.n.includes(k))||x.t.includes(q),"「"+q+"」")});
+$("back").addEventListener("click",()=>{area="";need="";press($("areas"),"a","");press($("needs"),"n","");$("q").value="";$("s2").hidden=true;$("s3").hidden=true;say(LINES.area);$("s1").scrollIntoView({behavior:"smooth"})});
+
+function show(fn,label){
+ const inArea=x=>x.a==="東京都"||x.a===area;
+ const rows=D.filter(x=>inArea(x)&&fn(x)).map(x=>({...x,left_d:daysLeft(x.dl)})).map(x=>({...x,over:x.end||(x.left_d!==null&&x.left_d<0),soon:!x.end&&x.left_d!==null&&x.left_d>=0&&x.left_d<=21}));
+ rows.sort((a,b)=>(a.over-b.over)||((a.left_d??9999)-(b.left_d??9999)));
+ $("s3").hidden=false;
+ $("rh").textContent=rows.length?"見つかった制度（"+rows.filter(r=>!r.over).length+"件）":"見つかりませんでした";
+ $("rm").textContent=(area==="その他"?"東京都":area)+"・"+label;
+ if(!rows.length){$("list").innerHTML="";say(LINES.none)}
+ else{
+  const open=rows.filter(r=>!r.over);
+  say(!open.length?"こちらは受付が終わってしまいました。来年度の情報が出たらお知らせしますね。":open.some(r=>r.soon)?LINES.found+" "+LINES.soon:open.some(r=>r.low)?LINES.found+" "+LINES.low:LINES.found);
+  $("list").innerHTML=rows.map(card).join("");
+ }
+ $("s3").scrollIntoView({behavior:"smooth"});
+}
+function card(r){
+ const tags=(r.over?`<span class="tag end">受付終了</span>`:"")+(r.soon?`<span class="tag">もうすぐ締切（あと${r.left_d}日）</span>`:"")+(r.low&&!r.over?`<span class="tag">残りわずか</span>`:"");
+ const row=(k,v,cls)=>v?`<dt>${k}</dt><dd${cls?` class="${cls}"`:""}>${esc(v)}</dd>`:"";
+ return `<article class="card${r.over?" over":r.soon?" soon":""}">${tags}<h3>${esc(r.t)}</h3><div class="where">${esc(r.a)}</div><dl>${row("補助",r.amt)}${row("上限",r.cap,"big")}${row("締切",r.dlt)}${row("残り",r.left)}${row("対象",r.who)}</dl><a class="link" href="${esc(r.u)}" target="_blank" rel="noopener">公式ページを開く →</a><div class="chk">${esc(r.c)}に公式ページで確認</div></article>`;
+}
+}
+</script>
+</body>
+</html>
