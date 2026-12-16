@@ -43,6 +43,7 @@ button{font:inherit;cursor:pointer}
     <div class="name">天音（あまね）</div>
     <div class="bubble" id="say" aria-live="polite">お住まいの地域の補助金・助成金をご案内しますね！</div>
     <div class="voice">※試作のため、天音の声はあとで入ります。</div>
+    <a class="voice" href="#furusato">▶ ふるさと納税（ワンストップ特例）の申請のしかた（全国）</a>
    </div>
   </div>
  </div>
@@ -128,7 +129,7 @@ button{font:inherit;cursor:pointer}
 <footer class="foot">
  <div class="wrap">
   <p>天音はAIのキャラクターです。</p>
-  <p>この情報は2026年12月14日（一部は12月9日・12月13日）に各区市と東京都の公式ページで確認しました。カードごとに確認日を書いています。予算がなくなると締切より前に終わることがあります。</p>
+  <p>この情報は2026年12月14日（一部は12月9日・12月13日・12月16日）に各区市・東京都・国の公式ページで確認しました。カードごとに確認日を書いています。予算がなくなると締切より前に終わることがあります。</p>
   <p>申請の代行はしていません。申請の前に、必ず公式ページをご確認ください。</p>
  </div>
 </footer>
@@ -148,9 +149,31 @@ const D=[
  {a:"港区",n:["atsusa","senior"],t:"港区 高齢者エアコン購入設置費助成",who:"65歳以上だけの世帯などで、全員が住民税非課税。エアコンが無いか、こわれて使えない",amt:"購入・取り付け・古いエアコンの処分の費用",cap:"上限111,000円（1世帯1回）",dl:"",dlt:"お住まいの地区の高齢者相談センターにお問い合わせください",left:"",low:false,u:"https://www.city.minato.tokyo.jp/zaitakushien/eakonn.html",c:"12月14日"},
  {a:"目黒区",n:["atsusa","senior"],t:"目黒区 非課税等高齢者世帯のエアコン購入費助成",who:"65歳以上だけの非課税世帯など",amt:"",cap:"",dl:"",dlt:"今年度は終わりました（請求の期限は11月30日でした）",left:"",low:false,end:true,u:"https://www.city.meguro.tokyo.jp/fukushisougou/kenkoufukushi/seikatsushien/airconditioner.html",c:"12月14日"},
  {a:"杉並区",n:["gomi"],t:"杉並区 家庭用生ごみ処理機の購入費補助",who:"区民",amt:"本体の2分の1",cap:"上限2万円",dl:"",dlt:"今年度は予算に達して終わりました",left:"",low:false,end:true,u:"https://www.city.suginami.tokyo.jp/guide/gomi/seisou/1004909.html",c:"12月14日"},
+ {a:"全国",n:["zei"],t:"ふるさと納税 ワンストップ特例（確定申告なしで控除）",who:"確定申告をしなくてよい会社員・年金の人などで、確定申告をしない人。1年間の寄付先が5自治体まで",amtL:"控除",amt:"控除の全額が、翌年度の住民税から引かれます（所得税からは引かれません）",cap:"",dl:"2027-01-10",dlt:"2026年に寄付した分は、2027年1月10日に寄付先へ届くこと（必着）",left:"",low:false,u:"https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",c:"12月16日",g:"furusato_onestop"},
  {a:"東京都",n:["kaden","atsusa","senior"],t:"東京ゼロエミポイント（東京都）",who:"都内に住む人。登録店で省エネ家電に買い替え、自宅に取り付けた場合",amt:"お店でその場で値引き（申請はお店がします）",cap:"最大8万円分。65歳以上の人が★3.0以上のエアコンを買うと一律8万円分",dl:"2027-03-31",dlt:"2027年3月31日まで（予算がなくなれば終了）",left:"",low:false,u:"https://www.tz-points.jp/",c:"12月13日"}
 ];
 const GUIDES={
+ furusato_onestop:{
+  who:"寄付先の自治体",
+  check:[
+   ["医療費控除などで、確定申告をしますか？（給与の年収が2,000万円を超える人も確定申告が必要です）","はい","確定申告をすると、ワンストップ特例の申請は無効になります。ふるさと納税の分も、確定申告に入れてください。"],
+   ["2026年に寄付した自治体は、6つ以上ですか？（同じ自治体に何回寄付しても1つと数えます）","はい","6自治体以上になると、この特例は使えません。確定申告をしてください。"],
+   ["寄付先のうち、まだ申請書を出していない自治体がありますか？","はい","申請は寄付先の自治体ごとに出します。2027年1月10日に届くように、早めに出してください。"],
+   ["マイナンバーカードを持っていますか？","いいえ","カードがない人は、「マイナンバーが分かる書類」と「本人確認の書類」を別々に用意します（下の3を見てください）。"],
+   ["申請したあとで、住所や名前が変わりましたか？","はい","寄付先の自治体に「申告特例申請事項変更届」を出します（名古屋市の案内より）。"]
+  ],
+  bring:["ワンストップ特例の申請書（正式名「寄附金税額控除に係る申告特例申請書」）。寄付先から届くか、寄付先のページから入手","マイナンバーを確かめる書類のコピー（マイナンバーカードがある人は裏面）","本人を確かめる書類のコピー（マイナンバーカードがある人は表面）"],
+  bringNote:"マイナンバーカードがない人：マイナンバーはマイナンバーが書かれた住民票の写しなど、本人確認は運転免許証・パスポートなど顔写真つきの物1つ。顔写真つきが無い人は、公的な書類を2種類です（山梨県・名古屋市の案内より）。組み合わせは寄付先の案内で確かめてください。",
+  tips:["申請書は、寄付した自治体の数だけ出します。","2027年1月10日は日曜日です。土日祝なら次の開庁日まで受け付ける自治体（港区）もありますが、名古屋市は「1月10日必着」です。1月10日に届くように出すのが安全です。","年末年始は郵便に日数がかかります。早めに出してください。","申請を代わりに出すことはしていません。わからないことは寄付先の自治体に聞いてください。"],
+  forms:[["総務省 ふるさと納税の控除について","https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html"],["国税庁 東京国税局（確定申告をすると無効になる件）","https://www.nta.go.jp/about/organization/tokyo/topics/furusato_nozei_onestop/index.htm"],["港区 ワンストップ特例制度のご案内（PDF）","https://www.city.minato.tokyo.jp/documents/81793/20260227105020.pdf"],["山梨県 本人確認書類について（PDF）","https://www.pref.yamanashi.jp/documents/122409/onestop_honninkakunin.pdf"],["名古屋市 申請のしかたの例","https://www.city.nagoya.jp/shisei/furusatonozei/1003647/1003649.html"]],
+  ways:[
+   ["郵送","書類を、寄付先の自治体の受付あてに送ります。宛先は寄付先の案内を見てください。",""],
+   ["オンライン","一部の自治体は、マイナンバーカードとスマホでオンライン申請ができます。できるかどうか、やり方は寄付先によって違います。",""]
+  ],
+  pay:"お金が振り込まれるのではなく、2027年度の住民税が、そのぶん少なくなります。控除の全額が住民税から引かれます。",
+  tel:[],telNote:"寄付先の自治体（ふるさと納税の担当）に聞けます。",
+  src:"総務省・国税庁 東京国税局・港区・名古屋市・山梨県の公式ページ（12月16日に確認）"
+ },
  suginami_bouhan:{
   rate:2/3,cap:20000,
   check:[
@@ -280,9 +303,10 @@ const NEEDS=[
  ["kaden","家電の買い替え","エアコン・冷蔵庫など"],
  ["gomi","生ごみ","生ごみ処理機"],
  ["senior","65歳以上の方の制度","高齢の方向け"],
+ ["zei","ふるさと納税","ワンストップ特例の申請"],
  ["all","ぜんぶ見る",""]
 ];
-const WORDS={bouhan:["防犯","カメラ","鍵","かぎ","カギ","インターホン","空き巣","泥棒","センサーライト","補助錠","窓"],jishin:["地震","感震","ブレーカー","火事"],mimi:["補聴器","耳","聞こえ","きこえ","難聴"],atsusa:["エアコン","クーラー","暑","熱中症"],kaden:["冷蔵庫","給湯器","LED","照明","家電","省エネ","買い替え"],gomi:["生ごみ","ごみ","ゴミ","処理機"]};
+const WORDS={bouhan:["防犯","カメラ","鍵","かぎ","カギ","インターホン","空き巣","泥棒","センサーライト","補助錠","窓"],jishin:["地震","感震","ブレーカー","火事"],mimi:["補聴器","耳","聞こえ","きこえ","難聴"],atsusa:["エアコン","クーラー","暑","熱中症"],kaden:["冷蔵庫","給湯器","LED","照明","家電","省エネ","買い替え"],gomi:["生ごみ","ごみ","ゴミ","処理機"],zei:["ふるさと納税","ふるさと","ワンストップ","寄付","寄附","住民税","控除","確定申告"]};
 const LINES={
  area:"お住まいの区や市を選んでくださいね。",
  need:"どんなことでお困りですか？近いものを選んでください。",
@@ -298,7 +322,7 @@ const say=t=>{$("say").textContent=t};
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const daysLeft=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return Math.round((new Date(y,m-1,d)-today())/864e5)};
 
-$("areas").innerHTML=AREAS.map(a=>`<button type="button" class="pick" data-a="${a}" aria-pressed="false">${a}</button>`).join("")+`<button type="button" class="pick wide" data-a="その他" aria-pressed="false">そのほかの区・市（東京都）<small>東京都全体の制度だけ出ます</small></button>`;
+$("areas").innerHTML=AREAS.map(a=>`<button type="button" class="pick" data-a="${a}" aria-pressed="false">${a}</button>`).join("")+`<button type="button" class="pick wide" data-a="その他" aria-pressed="false">そのほかの区・市（東京都）<small>東京都全体と全国の制度だけ出ます</small></button>`;
 $("needs").innerHTML=NEEDS.map(([k,l,s])=>`<button type="button" class="pick${k==="all"?" wide":""}" data-n="${k}" aria-pressed="false">${l}${s?`<small>${s}</small>`:""}</button>`).join("");
 
 function press(box,attr,val){for(const b of box.querySelectorAll(".pick"))b.setAttribute("aria-pressed",b.dataset[attr]===val)}
@@ -306,15 +330,16 @@ function press(box,attr,val){for(const b of box.querySelectorAll(".pick"))b.setA
 $("areas").addEventListener("click",e=>{const b=e.target.closest(".pick");if(!b)return;area=b.dataset.a;press($("areas"),"a",area);$("s2").hidden=false;$("s3").hidden=true;say(LINES.need);$("s2").scrollIntoView({behavior:"smooth"})});
 $("needs").addEventListener("click",e=>{const b=e.target.closest(".pick");if(!b)return;need=b.dataset.n;press($("needs"),"n",need);show(x=>need==="all"||x.n.includes(need),NEEDS.find(v=>v[0]===need)[1])});
 $("kw").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;press($("needs"),"n","");const hit=Object.keys(WORDS).filter(k=>WORDS[k].some(w=>q.includes(w)||w.includes(q)));show(x=>hit.some(k=>x.n.includes(k))||x.t.includes(q),"「"+q+"」")});
+const openFurusato=()=>{if(location.hash!=="#furusato")return;area="その他";press($("areas"),"a",area);$("s2").hidden=false;need="zei";press($("needs"),"n",need);show(x=>x.n.includes("zei"),"ふるさと納税");const b=document.querySelector('.gbtn[data-g="furusato_onestop"]');if(b&&b.getAttribute("aria-expanded")!=="true")b.click();b&&b.scrollIntoView({behavior:"smooth"})};
 $("back").addEventListener("click",()=>{area="";need="";press($("areas"),"a","");press($("needs"),"n","");$("q").value="";$("s2").hidden=true;$("s3").hidden=true;say(LINES.area);$("s1").scrollIntoView({behavior:"smooth"})});
 
 function show(fn,label){
- const inArea=x=>x.a==="東京都"||x.a===area;
+ const inArea=x=>x.a==="東京都"||x.a==="全国"||x.a===area;
  const rows=D.filter(x=>inArea(x)&&fn(x)).map(x=>({...x,left_d:daysLeft(x.dl)})).map(x=>({...x,over:x.end||(x.left_d!==null&&x.left_d<0),soon:!x.end&&x.left_d!==null&&x.left_d>=0&&x.left_d<=21}));
  rows.sort((a,b)=>(a.over-b.over)||((a.left_d??9999)-(b.left_d??9999)));
  $("s3").hidden=false;
  $("rh").textContent=rows.length?"見つかった制度（"+rows.filter(r=>!r.over).length+"件）":"見つかりませんでした";
- $("rm").textContent=(area==="その他"?"東京都":area)+"・"+label;
+ $("rm").textContent=(area==="その他"?"東京都":area)+"（全国の制度も出ます）・"+label;
  if(!rows.length){$("list").innerHTML="";say(LINES.none)}
  else{
   const open=rows.filter(r=>!r.over);
@@ -326,19 +351,20 @@ function show(fn,label){
 function card(r){
  const tags=(r.over?`<span class="tag end">受付終了</span>`:"")+(r.soon?`<span class="tag">もうすぐ締切（あと${r.left_d}日）</span>`:"")+(r.low&&!r.over?`<span class="tag">残りわずか</span>`:"");
  const row=(k,v,cls)=>v?`<dt>${k}</dt><dd${cls?` class="${cls}"`:""}>${esc(v)}</dd>`:"";
- return `<article class="card${r.over?" over":r.soon?" soon":""}">${tags}<h3>${esc(r.t)}</h3><div class="where">${esc(r.a)}</div><dl>${row("補助",r.amt)}${row("上限",r.cap,"big")}${row("締切",r.dlt)}${row("残り",r.left)}${row("対象",r.who)}</dl><a class="link" href="${esc(r.u)}" target="_blank" rel="noopener">公式ページを開く →</a><div class="chk">${esc(r.c)}に公式ページで確認</div>${r.g&&!r.over?`<button type="button" class="gbtn" data-g="${r.g}" aria-expanded="false">申請のしかたを見る</button><div class="guide" hidden></div>`:(!r.over?`<p class="soon2">申請のしかたは、区・市ごとに確かめてから順に載せます。</p>`:"")}</article>`;
+ return `<article class="card${r.over?" over":r.soon?" soon":""}">${tags}<h3>${esc(r.t)}</h3><div class="where">${esc(r.a)}</div><dl>${row(r.amtL||"補助",r.amt)}${row("上限",r.cap,"big")}${row("締切",r.dlt)}${row("残り",r.left)}${row("対象",r.who)}</dl><a class="link" href="${esc(r.u)}" target="_blank" rel="noopener">公式ページを開く →</a><div class="chk">${esc(r.c)}に公式ページで確認</div>${r.g&&!r.over?`<button type="button" class="gbtn" data-g="${r.g}" aria-expanded="false">申請のしかたを見る</button><div class="guide" hidden></div>`:(!r.over?`<p class="soon2">申請のしかたは、区・市ごとに確かめてから順に載せます。</p>`:"")}</article>`;
 }
 
 function guide(k){
  const g=GUIDES[k];
  const q=g.check.map((c,i)=>`<div class="q"><p>${esc(c[0])}</p><div class="yn"><button type="button" data-i="${i}" data-v="はい">はい</button><button type="button" data-i="${i}" data-v="いいえ">いいえ</button></div><p class="warn" hidden>⚠ ${esc(c[2])}</p></div>`).join("");
- return `<h4>1. 申請の前に、ここを確かめます</h4><p class="gs">はい・いいえで答えてください。気をつけることがあれば下に出ます。</p>${q}
- <h4>2. 補助額の目安を計算</h4><p class="gs">領収書の金額（ポイント・割引・配送料などを除く）を入れてください。</p><div class="calc"><input type="number" inputmode="numeric" min="0" placeholder="例：24000" aria-label="補助の対象になる金額"><span>円</span></div><p class="cres" aria-live="polite"></p>
- <h4>3. 準備する物</h4><ul class="bring">${g.bring.map(b=>`<li><label><input type="checkbox"> ${esc(b)}</label></li>`).join("")}</ul><p class="gs">${esc(g.bringNote)}</p>
- <h4>4. 書き方で気をつけること</h4><ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p>${g.forms.map(f=>`<a class="link" href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} →</a>`).join("<br>")}</p>
- <h4>5. 出し方（どれか1つ）</h4>${g.ways.map(w=>`<p><b>${esc(w[0])}</b>：${esc(w[1])}${w[2]?`<br><a class="link" href="${esc(w[2])}" target="_blank" rel="noopener">申請フォームを開く →</a>`:""}</p>`).join("")}
- <h4>6. お金を受け取るまで</h4><p>${esc(g.pay)}</p>
- <div class="tel"><b>わからないときは電話で聞けます（無料で教えてくれます）</b>${g.tel.map(t=>`<br>${esc(t[0])}<br><a href="tel:${t[1].replace(/-/g,"")}" class="tnum">${esc(t[1])}</a>`).join("")}</div>
+ let n=0;const h=t=>`<h4>${++n}. ${t}</h4>`;
+ return `${h("申請の前に、ここを確かめます")}<p class="gs">はい・いいえで答えてください。気をつけることがあれば下に出ます。</p>${q}
+ ${g.rate?`${h("補助額の目安を計算")}<p class="gs">領収書の金額（ポイント・割引・配送料などを除く）を入れてください。</p><div class="calc"><input type="number" inputmode="numeric" min="0" placeholder="例：24000" aria-label="補助の対象になる金額"><span>円</span></div><p class="cres" aria-live="polite"></p>`:""}
+ ${h("準備する物")}<ul class="bring">${g.bring.map(b=>`<li><label><input type="checkbox"> ${esc(b)}</label></li>`).join("")}</ul><p class="gs">${esc(g.bringNote)}</p>
+ ${h("書き方で気をつけること")}<ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p>${g.forms.map(f=>`<a class="link" href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} →</a>`).join("<br>")}</p>
+ ${h("出し方（どれか1つ）")}${g.ways.map(w=>`<p><b>${esc(w[0])}</b>：${esc(w[1])}${w[2]?`<br><a class="link" href="${esc(w[2])}" target="_blank" rel="noopener">申請フォームを開く →</a>`:""}</p>`).join("")}
+ ${h(g.rate?"お金を受け取るまで":"申請したあと")}<p>${esc(g.pay)}</p>
+ <div class="tel"><b>${g.tel.length?"わからないときは電話で聞けます（無料で教えてくれます）":"わからないときは"}</b>${g.tel.map(t=>`<br>${esc(t[0])}<br><a href="tel:${t[1].replace(/-/g,"")}" class="tnum">${esc(t[1])}</a>`).join("")}${g.telNote?`<br>${esc(g.telNote)}`:""}</div>
  <p class="gs">出典：${esc(g.src)}。申請書は、ご自身で書いて出していただく形です。代わりに書くことはしていません。</p>`;
 }
 $("list").addEventListener("click",e=>{
@@ -354,6 +380,7 @@ $("list").addEventListener("input",e=>{
  const u=g.unit||1000;const a=Math.min(Math.floor(v*g.rate/u)*u,g.cap);
  out.textContent="補助額の目安："+a.toLocaleString("ja-JP")+"円（"+u.toLocaleString("ja-JP")+"円未満は切り捨て、上限"+g.cap.toLocaleString("ja-JP")+"円）。最後は"+g.who+"が決めます。";
 });
+openFurusato();addEventListener("hashchange",openFurusato);
 }
 </script>
 </body>
