@@ -113,6 +113,8 @@ button{font:inherit;cursor:pointer}
 .tel{background:var(--band);border-radius:12px;padding:14px;margin:16px 0 8px}
 .tnum{font-size:28px;font-weight:900}
 .soon2{font-size:16px;color:var(--sub);margin:8px 0 0}
+.amane{display:flex;gap:10px;align-items:flex-start;background:var(--band);border-radius:12px;padding:10px 12px;font-weight:700;margin:6px 0 10px}.amane img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.steps li{margin:6px 0}
 @media(max-width:480px){.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:4px}}
 </style>
 <section class="res wrap" id="s3" hidden>
@@ -149,30 +151,27 @@ const D=[
  {a:"港区",n:["atsusa","senior"],t:"港区 高齢者エアコン購入設置費助成",who:"65歳以上だけの世帯などで、全員が住民税非課税。エアコンが無いか、こわれて使えない",amt:"購入・取り付け・古いエアコンの処分の費用",cap:"上限111,000円（1世帯1回）",dl:"",dlt:"お住まいの地区の高齢者相談センターにお問い合わせください",left:"",low:false,u:"https://www.city.minato.tokyo.jp/zaitakushien/eakonn.html",c:"12月14日"},
  {a:"目黒区",n:["atsusa","senior"],t:"目黒区 非課税等高齢者世帯のエアコン購入費助成",who:"65歳以上だけの非課税世帯など",amt:"",cap:"",dl:"",dlt:"今年度は終わりました（請求の期限は11月30日でした）",left:"",low:false,end:true,u:"https://www.city.meguro.tokyo.jp/fukushisougou/kenkoufukushi/seikatsushien/airconditioner.html",c:"12月14日"},
  {a:"杉並区",n:["gomi"],t:"杉並区 家庭用生ごみ処理機の購入費補助",who:"区民",amt:"本体の2分の1",cap:"上限2万円",dl:"",dlt:"今年度は予算に達して終わりました",left:"",low:false,end:true,u:"https://www.city.suginami.tokyo.jp/guide/gomi/seisou/1004909.html",c:"12月14日"},
- {a:"全国",n:["zei"],t:"ふるさと納税 ワンストップ特例（確定申告なしで控除）",who:"確定申告をしなくてよい会社員・年金の人などで、確定申告をしない人。1年間の寄付先が5自治体まで",amtL:"控除",amt:"控除の全額が、翌年度の住民税から引かれます（所得税からは引かれません）",cap:"",dl:"2027-01-10",dlt:"2026年に寄付した分は、2027年1月10日に寄付先へ届くこと（必着）",left:"",low:false,u:"https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",c:"12月16日",g:"furusato_onestop"},
+ {a:"全国",n:["zei"],t:"ふるさと納税 ワンストップ特例（確定申告なしで控除）",who:"確定申告をしなくてよい会社員・年金の人などで、確定申告をしない人。1年間の寄付先が5自治体まで",amtL:"控除",amt:"控除の全額が、翌年度の住民税から引かれます（所得税からは引かれません）",cap:"",dl:"2027-01-10",dlt:"2026年に寄付した分は、2027年1月10日に寄付先へ届くこと（必着）。普通郵便は土日祝に届かないので、実際は1月8日（金）までに",left:"",low:false,u:"https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",c:"12月16日",g:"furusato_onestop"},
  {a:"東京都",n:["kaden","atsusa","senior"],t:"東京ゼロエミポイント（東京都）",who:"都内に住む人。登録店で省エネ家電に買い替え、自宅に取り付けた場合",amt:"お店でその場で値引き（申請はお店がします）",cap:"最大8万円分。65歳以上の人が★3.0以上のエアコンを買うと一律8万円分",dl:"2027-03-31",dlt:"2027年3月31日まで（予算がなくなれば終了）",left:"",low:false,u:"https://www.tz-points.jp/",c:"12月13日"}
 ];
 const GUIDES={
  furusato_onestop:{
   who:"寄付先の自治体",
   check:[
-   ["医療費控除などで、確定申告をしますか？（給与の年収が2,000万円を超える人も確定申告が必要です）","はい","確定申告をすると、ワンストップ特例の申請は無効になります。ふるさと納税の分も、確定申告に入れてください。"],
-   ["2026年に寄付した自治体は、6つ以上ですか？（同じ自治体に何回寄付しても1つと数えます）","はい","6自治体以上になると、この特例は使えません。確定申告をしてください。"],
-   ["寄付先のうち、まだ申請書を出していない自治体がありますか？","はい","申請は寄付先の自治体ごとに出します。2027年1月10日に届くように、早めに出してください。"],
-   ["マイナンバーカードを持っていますか？","いいえ","カードがない人は、「マイナンバーが分かる書類」と「本人確認の書類」を別々に用意します（下の3を見てください）。"],
-   ["申請したあとで、住所や名前が変わりましたか？","はい","寄付先の自治体に「申告特例申請事項変更届」を出します（名古屋市の案内より）。"]
+   ["医療費控除などで、確定申告をする予定ですか？（給与の年収が2,000万円を超える人も確定申告が必要です）","はい","確定申告をすると、ワンストップ特例の申請は無効になります。申請した分も含めて、ふるさと納税を全部、確定申告に入れてください（国税庁）。"],
+   ["2026年に寄付した自治体は、6つ以上ですか？（同じ自治体に何回寄付しても1つと数えます）","はい","6自治体以上だと、この特例は使えません。確定申告をすれば控除を受けられます（下の「間に合わなかったとき」）。"],
+   ["申請書を出したあとで、引っ越しや名前の変更がありましたか？","はい","寄付先ごとに「申告特例申請事項変更届出書」を、2027年1月10日までに出します（申請書の様式に書かれています）。出さないと、特例が使えないことがあります。"],
+   ["マイナンバーカードが無い、またはスマホで読み取れませんか？","はい","郵送で申請します（下の3と4）。カードがある人は、スマホで申請すると紙もコピーも郵便も要らず、いちばん早く終わります（下の2）。"]
   ],
-  bring:["ワンストップ特例の申請書（正式名「寄附金税額控除に係る申告特例申請書」）。寄付先から届くか、寄付先のページから入手","マイナンバーを確かめる書類のコピー（マイナンバーカードがある人は裏面）","本人を確かめる書類のコピー（マイナンバーカードがある人は表面）"],
-  bringNote:"マイナンバーカードがない人：マイナンバーはマイナンバーが書かれた住民票の写しなど、本人確認は運転免許証・パスポートなど顔写真つきの物1つ。顔写真つきが無い人は、公的な書類を2種類です（山梨県・名古屋市の案内より）。組み合わせは寄付先の案内で確かめてください。",
-  tips:["申請書は、寄付した自治体の数だけ出します。","2027年1月10日は日曜日です。土日祝なら次の開庁日まで受け付ける自治体（港区）もありますが、名古屋市は「1月10日必着」です。1月10日に届くように出すのが安全です。","年末年始は郵便に日数がかかります。早めに出してください。","申請を代わりに出すことはしていません。わからないことは寄付先の自治体に聞いてください。"],
-  forms:[["総務省 ふるさと納税の控除について","https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html"],["国税庁 東京国税局（確定申告をすると無効になる件）","https://www.nta.go.jp/about/organization/tokyo/topics/furusato_nozei_onestop/index.htm"],["港区 ワンストップ特例制度のご案内（PDF）","https://www.city.minato.tokyo.jp/documents/81793/20260227105020.pdf"],["山梨県 本人確認書類について（PDF）","https://www.pref.yamanashi.jp/documents/122409/onestop_honninkakunin.pdf"],["名古屋市 申請のしかたの例","https://www.city.nagoya.jp/shisei/furusatonozei/1003647/1003649.html"]],
-  ways:[
-   ["郵送","書類を、寄付先の自治体の受付あてに送ります。宛先は寄付先の案内を見てください。",""],
-   ["オンライン","一部の自治体は、マイナンバーカードとスマホでオンライン申請ができます。できるかどうか、やり方は寄付先によって違います。",""]
+  sections:[
+   {h:"スマホで申請（マイナンバーカードがある人）",amane:"カードがあれば、郵便を待たずに終わりますよ。",ol:["寄付したサイトの「寄付履歴」や、寄付先から届いたメール・書類で、「オンラインでワンストップ申請」の案内を探します。対応しているかは寄付先によって違います。","案内のページ（多くの自治体が使う「自治体マイページ」など）でアカウントを作ります。","スマホでマイナンバーカードを読み取って本人確認をします。これで紙の申請書とコピーは要りません（千葉市・熊本市の案内）。","寄付先が複数あれば、寄付先ごとに申請します。終わったら「受付完了」などの表示になっているか確かめます。"],links:[["千葉市 オンラインワンストップ特例申請","https://www.city.chiba.jp/zaiseikyoku/zaisei/shikin/onlineonestop.html"],["熊本市 ワンストップ特例申請","https://www.city.kumamoto.jp/kiji00368088/index.html"]]},
+   {h:"郵送で申請：申請書の書き方（欄ごと）",amane:"申請書は、どこの自治体もほぼ同じ形です。上から順に書きましょうね。",p:["申請書は寄付先から届くか、寄付先のページからダウンロードします。正式な名前は「寄附金税額控除に係る申告特例申請書」です。"],ol:["いちばん上の「令和　年寄附分」：寄付した年。2026年の寄付なら「8」。","日付と宛先（「○○市長 殿」など）：書いた日と、寄付した自治体。","住所・フリガナ・氏名・性別・電話番号・生年月日：あなたのこと。","個人番号：マイナンバーの12けた。","「1．当団体に対する寄附に関する事項」：寄付した日と金額。寄付先から届いた書類に書いてあります。","「2．申告の特例の適用に関する事項」の①と②：□に両方チェックを入れます。①は「確定申告をしなくてよい人」、②は「申請する寄付先が5つまでの人」という意味です。両方に当てはまる人しか申請できません。","下の「受付書」の部分は、切り取らずにそのまま送ります。"],links:[["記入例（愛知県・PDF）","https://www.pref.aichi.jp/uploaded/attachment/380536.pdf"],["記入例（世田谷区・PDF）","https://www.city.setagaya.lg.jp/documents/6249/wansuto-kinyurei.pdf"]]},
+   {h:"いっしょに送るコピー（3つの組み合わせから1つ）",amane:"ここで迷う人が多いんです。持っている物で選んでくださいね。",ol:["マイナンバーカードがある：カードの裏（番号の面）と表のコピー。これだけでOKです。","カードがない・マイナンバーの書かれた住民票の写しがある：住民票の写し＋運転免許証やパスポートなど顔写真つきの身分証のコピー。","通知カード（紙のカード）がある：住所と名前が今の住民票と同じときだけ使えます。通知カードのコピー＋顔写真つきの身分証のコピー。"],after:["顔写真つきの身分証が無い人は、公的な書類を2種類にします（山梨県）。コピーは、番号や名前の面を表にして申請書に貼ります（川崎市）。"],links:[["山梨県 本人確認書類について（PDF）","https://www.pref.yamanashi.jp/documents/122409/onestop_honninkakunin.pdf"],["川崎市 申請書の提出と確認書類（PDF）","https://www.city.kawasaki.jp/230/cmsfiles/contents/0000117/117428/kisairei.pdf"]]},
+   {h:"郵送の本当の締切に注意",amane:"1月10日必着ですが、実は普通郵便だと、もっと早く着いていないといけないんです。",p:["普通郵便は、土曜・日曜・祝日は配達されません（日本郵便）。2027年は1月9日が土曜、10日が日曜、11日が成人の日です。","だから普通郵便なら、実際には1月8日（金）までに寄付先に届く必要があります。速達・簡易書留・レターパックは土日祝も配達されます（日本郵便）。","届くまでの日数は、日本郵便の「お届け日数を調べる」で寄付先の郵便番号を入れると分かります。安心なのは、年内に出すことです。","土日祝の期限を次の開庁日まで延ばす自治体（港区）もありますが、名古屋市のように「1月10日必着」の所もあります。延びると考えずに出してください。"],links:[["日本郵便 お届け日数を調べる","https://www.post.japanpost.jp/send/deli_days/index.html"],["日本郵便 土曜日配達の休止について","https://www.post.japanpost.jp/2021revision/index.html"]]},
+   {h:"間に合わなかった・出し忘れたとき",amane:"あきらめなくて大丈夫です。確定申告をすれば控除は受けられます。",p:["ワンストップ特例が使えなくなった人も、確定申告をすれば寄付金の控除を受けられます（国税庁）。確定申告には、申請した分も含めて、その年のふるさと納税を全部入れます。","国税庁の「確定申告書等作成コーナー」なら、スマホから画面の案内どおりに入力して作れます。"],links:[["国税庁 ふるさと納税をされた方へ","https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/furusato.htm"],["国税庁 東京国税局（確定申告すると無効になる件）","https://www.nta.go.jp/about/organization/tokyo/topics/furusato_nozei_onestop/index.htm"]]},
+   {h:"ちゃんと通ったか、確かめる方法",amane:"来年の5月から6月に、答え合わせができますよ。",p:["寄付した翌年の5月〜6月に届く住民税の「決定通知書」の「寄附金税額控除」の欄で確かめます（仙台市・柏市）。会社員の人は、会社から配られる「特別徴収税額の決定通知書」です。","条件に合わなかったときは、お住まいの市から「非該当」の通知が届くことがあります。そのときは通知の案内どおり、確定申告などをします（堺市）。"],links:[["仙台市 控除の確かめ方","https://www.city.sendai.jp/zaiseikikaku-somu/shise/zaise/zaimu/zaise/sendaishi/oenkifu/kuwashiku/10.html"],["柏市 適用の確かめ方","https://www.city.kashiwa.lg.jp/shiminzei/kojinshiminzei/furusatotekiyou.html"]]}
   ],
-  pay:"お金が振り込まれるのではなく、2027年度の住民税が、そのぶん少なくなります。控除の全額が住民税から引かれます。",
-  tel:[],telNote:"寄付先の自治体（ふるさと納税の担当）に聞けます。",
-  src:"総務省・国税庁 東京国税局・港区・名古屋市・山梨県の公式ページ（12月16日に確認）"
+  src:"総務省・国税庁・日本郵便・港区・名古屋市・愛知県・世田谷区・山梨県・川崎市・千葉市・熊本市・仙台市・柏市・堺市の公式ページ（12月16日に確認）"
  },
  suginami_bouhan:{
   rate:2/3,cap:20000,
@@ -358,6 +357,10 @@ function guide(k){
  const g=GUIDES[k];
  const q=g.check.map((c,i)=>`<div class="q"><p>${esc(c[0])}</p><div class="yn"><button type="button" data-i="${i}" data-v="はい">はい</button><button type="button" data-i="${i}" data-v="いいえ">いいえ</button></div><p class="warn" hidden>⚠ ${esc(c[2])}</p></div>`).join("");
  let n=0;const h=t=>`<h4>${++n}. ${t}</h4>`;
+ if(g.sections){
+  const amane=t=>t?`<p class="amane"><img src="amane.jpg" alt="">${esc(t)}</p>`:"";
+  return `${h("まず、ここを確かめます")}<p class="gs">はい・いいえで答えてください。気をつけることがあれば下に出ます。</p>${q}`+g.sections.map(x=>`${h(esc(x.h))}${amane(x.amane)}${(x.p||[]).filter((_,i)=>!x.ol||i===0).map(t=>`<p>${esc(t)}</p>`).join("")}${x.ol?`<ol class="steps">${x.ol.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}${x.ol?(x.p||[]).slice(1).map(t=>`<p>${esc(t)}</p>`).join(""):""}${(x.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}${(x.links||[]).map(l=>`<a class="link" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} →</a>`).join("<br>")}`).join("")+`<p class="gs">出典：${esc(g.src)}。申請書は、ご自身で書いて出していただく形です。代わりに書くことはしていません。</p>`;
+ }
  return `${h("申請の前に、ここを確かめます")}<p class="gs">はい・いいえで答えてください。気をつけることがあれば下に出ます。</p>${q}
  ${g.rate?`${h("補助額の目安を計算")}<p class="gs">領収書の金額（ポイント・割引・配送料などを除く）を入れてください。</p><div class="calc"><input type="number" inputmode="numeric" min="0" placeholder="例：24000" aria-label="補助の対象になる金額"><span>円</span></div><p class="cres" aria-live="polite"></p>`:""}
  ${h("準備する物")}<ul class="bring">${g.bring.map(b=>`<li><label><input type="checkbox"> ${esc(b)}</label></li>`).join("")}</ul><p class="gs">${esc(g.bringNote)}</p>
